@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Elite Tax Associates</title>
+
+    <link rel="stylesheet" href="../../css/admin.css">
+</head>
+
+<body class="admin-dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+
+            <div class="sidebar-logo">
+                <img src="../../images/eta-logo.png" alt="Elite Tax Associates">
+            </div>
+
+            <div class="sidebar-heading">
+                ADMINISTRATION
+            </div>
+
+           <nav class="sidebar-nav">
+    <a href="dashboard.html" id="nav-dashboard" class="active">Dashboard</a>
+
+    <a href="#inquiries" id="nav-inquiries">Inquiries</a>
+
+    <a href="archived.html" id="nav-archived">Archived Inquiries</a>
+
+    <a href="settings.html" id="nav-settings">Settings</a>
+</nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="../../index.html">
+                    Visit Website
+                </a>
+
+                <button type="button" id="logout-button">
+                    Sign Out
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main Dashboard Content -->
+        <main class="dashboard-main">
+
+            <!-- Dashboard Header -->
+            <header class="dashboard-header">
+
+                <div>
+                    <h1>Dashboard Overview</h1>
+
+                    <p>
+                        Welcome to Elite Tax Associates Administration
+                    </p>
+                </div>
+
+                <div class="admin-profile">
+
+                    <div class="admin-avatar">
+                        A
+                    </div>
+
+                    <div>
+                        <h4 id="admin-username">Administrator</h4>
+                        <p>Elite Tax Associates</p>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- Dashboard Statistics -->
+            <section class="stats-section">
+
+                <div class="stat-card">
+                    <p>Total Inquiries</p>
+                    <h2 id="total-inquiries">--</h2>
+                    <span>All received inquiries</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>New Inquiries</p>
+                    <h2 id="new-inquiries">--</h2>
+                    <span>Awaiting review</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>In Progress</p>
+                    <h2 id="in-progress-inquiries">--</h2>
+                    <span>Currently being handled</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Completed</p>
+                    <h2 id="completed-inquiries">--</h2>
+                    <span>Successfully completed</span>
+                </div>
+
+            </section>
+
+<!-- Inquiry Analytics -->
+<section class="analytics-section" id="analytics">
+
+    <div class="analytics-header">
+        <div>
+            <h2>Inquiry Analytics</h2>
+            <p>Overview of client inquiry status distribution</p>
+        </div>
+        <span class="analytics-period">All Time</span>
+    </div>
+
+    <div class="analytics-content">
+
+        <div class="analytics-chart-card">
+            <h3>Inquiry Distribution</h3>
+
+            <div class="analytics-chart" id="inquiry-analytics-chart">
+
+                <div class="analytics-loading">
+                    Loading analytics...
+                </div>
+
+            </div>
+        </div>
+
+        <div class="analytics-summary-card">
+            <h3>Status Summary</h3>
+
+            <div id="inquiry-analytics-summary">
+                <p class="analytics-loading">Loading summary...</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+            <!-- Inquiry Management -->
+            <section class="inquiries-section" id="inquiries">
+
+               <div class="section-header">
+
+    <div>
+        <h2>Recent Inquiries</h2>
+        <p>Manage and review client inquiries</p>
+    </div>
+
+    <div class="inquiry-header-actions">
+
+        <button type="button" id="export-inquiries">
+            Export CSV
+        </button>
+
+        <button type="button" id="refresh-inquiries">
+            Refresh
+        </button>
+
+    </div>
+
+</div>
+
+
+                <!-- Search and Status Filter -->
+                <div class="inquiry-controls">
+
+                    <input
+                        type="search"
+                        id="inquiry-search"
+                        placeholder="Search by client name, email, or phone..."
+                        aria-label="Search inquiries"
+                    >
+
+                    <select
+                        id="inquiry-status-filter"
+                        aria-label="Filter inquiries by status"
+                    >
+                        <option value="ALL">All Statuses</option>
+                        <option value="NEW">New</option>
+                        <option value="IN_PROGRESS">In Progress</option>
+                        <option value="COMPLETED">Completed</option>
+                    </select>
+
+                </div>
+
+
+                <!-- Inquiries Table -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Client Name</th>
+                                <th>Email</th>
+                                <th>Service</th>
+                                <th>Status</th>
+                                <th>Date Received</th>
+                                <th>Phone</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="inquiries-table-body">
+
+                            <tr>
+                                <td colspan="8">
+                                    Loading inquiries...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Inquiry Pagination -->
+                <div
+                    id="inquiry-pagination"
+                    class="inquiry-pagination"
+                ></div>
+
+            </section>
+
+
+            <!-- Inquiry Details Modal -->
+            <div
+                id="inquiry-modal"
+                class="inquiry-modal"
+                hidden
+            >
+
+                <div class="inquiry-modal-content">
+
+                    <div class="modal-heading">
+
+                        <h2>Inquiry Details</h2>
+
+                        <button
+                            type="button"
+                            id="close-inquiry-modal"
+                            class="modal-close"
+                            aria-label="Close inquiry details"
+                        >
+                            &times;
+                        </button>
+
+                    </div>
+
+                    <div id="inquiry-details-content"></div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- Admin JavaScript -->
+    <script src="../../js/admin.js"></script>
+
+</body>
+</html>

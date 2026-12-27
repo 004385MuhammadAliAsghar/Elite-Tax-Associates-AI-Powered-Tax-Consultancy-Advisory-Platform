@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archived Inquiries | Elite Tax Associates</title>
+    <link rel="stylesheet" href="../../css/admin.css">
+</head>
+
+<body class="admin-dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <aside class="dashboard-sidebar">
+
+            <div class="sidebar-logo">
+                <img src="../../images/eta-logo.png" alt="Elite Tax Associates">
+            </div>
+
+            <div class="sidebar-heading">ADMINISTRATION</div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" id="nav-dashboard">Dashboard</a>
+
+                <a href="dashboard.html#inquiries" id="nav-inquiries">Inquiries</a>
+
+                <a href="archived.html" id="nav-archived" class="active">
+                    Archived Inquiries
+                </a>
+
+                <a href="settings.html" id="nav-settings">Settings</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="../../index.html">Visit Website</a>
+                <button type="button" id="logout-button">Sign Out</button>
+            </div>
+
+        </aside>
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>Archived Inquiries</h1>
+                    <p>Review and restore previously archived client inquiries.</p>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="admin-avatar">A</div>
+                    <div>
+                        <h4 id="admin-username">Administrator</h4>
+                        <p>Elite Tax Associates</p>
+                    </div>
+                </div>
+            </header>
+
+            <section class="inquiries-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Archived Records</h2>
+                        <p>Manage inquiries that have been archived.</p>
+                    </div>
+
+                    <button type="button" id="refresh-archived">
+                        Refresh
+                    </button>
+                </div>
+
+                <div id="archived-feedback" class="archived-feedback"></div>
+
+                <div class="table-container">
+                    <table class="inquiries-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Client</th>
+                                <th>Email</th>
+                                <th>Service</th>
+                                <th>Status</th>
+                                <th>Archived On</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="archived-table-body">
+                            <tr>
+                                <td colspan="7">Loading archived inquiries...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../../js/admin.js"></script>
+
+</body>
+</html>

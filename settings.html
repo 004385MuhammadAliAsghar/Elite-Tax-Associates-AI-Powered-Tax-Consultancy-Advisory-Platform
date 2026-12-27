@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Settings | Elite Tax Associates</title>
+    <link rel="stylesheet" href="../../css/admin.css">
+</head>
+
+<body class="admin-dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <aside class="dashboard-sidebar">
+
+            <div class="sidebar-logo">
+                <img src="../../images/eta-logo.png" alt="Elite Tax Associates">
+            </div>
+
+            <div class="sidebar-heading">ADMINISTRATION</div>
+
+          
+<nav class="sidebar-nav">
+    <a href="dashboard.html" id="nav-dashboard">Dashboard</a>
+
+    <a href="dashboard.html#inquiries" id="nav-inquiries">Inquiries</a>
+
+    <a href="archived.html" id="nav-archived">Archived Inquiries</a>
+
+    <a href="settings.html" id="nav-settings">Settings</a>
+</nav>
+
+
+            <div class="sidebar-bottom">
+                <a href="../../index.html">Visit Website</a>
+                <button type="button" id="logout-button">Sign Out</button>
+            </div>
+
+        </aside>
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>Account Settings</h1>
+                    <p>Manage your administrator account and security</p>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="admin-avatar">A</div>
+                    <div>
+                        <h4 id="admin-username">Administrator</h4>
+                        <p>Elite Tax Associates</p>
+                    </div>
+                </div>
+            </header>
+
+            <section class="settings-section">
+
+                <div class="settings-card">
+                    <div class="settings-card-heading">
+                        <h2>Administrator Profile</h2>
+                        <p>Your account information</p>
+                    </div>
+
+                    <div class="settings-field">
+                        <label>Username</label>
+                        <input type="text" id="settings-username" value="etaadmin" disabled>
+                        <small>Your administrator username cannot be changed here.</small>
+                    </div>
+
+                    <div class="settings-field">
+                        <label>Account Role</label>
+                        <input type="text" value="Administrator" disabled>
+                    </div>
+
+                    <div class="settings-field">
+                        <label>Organization</label>
+                        <input type="text" value="Elite Tax Associates" disabled>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+
+                    <div class="settings-card-heading">
+                        <h2>Change Password</h2>
+                        <p>Choose a strong password to protect your administrator account.</p>
+                    </div>
+
+                    <form id="change-password-form">
+
+                        <div class="settings-field">
+                            <label for="current-password">Current Password</label>
+                            <input
+                                type="password"
+                                id="current-password"
+                                autocomplete="current-password"
+                                placeholder="Enter current password"
+                                required
+                            >
+                        </div>
+
+                        <div class="settings-field">
+                            <label for="new-password">New Password</label>
+                            <input
+                                type="password"
+                                id="new-password"
+                                autocomplete="new-password"
+                                placeholder="Enter new password"
+                                minlength="8"
+                                required
+                            >
+                        </div>
+
+                        <div class="settings-field">
+                            <label for="confirm-password">Confirm New Password</label>
+                            <input
+                                type="password"
+                                id="confirm-password"
+                                autocomplete="new-password"
+                                placeholder="Confirm new password"
+                                minlength="8"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" id="change-password-button">
+                            Update Password
+                        </button>
+
+                        <p id="password-feedback" role="status"></p>
+
+                    </form>
+
+                </div>
+
+                <div class="settings-card security-card">
+
+                    <div class="settings-card-heading">
+                        <h2>Account Security</h2>
+                        <p>Important information about your administrator account.</p>
+                    </div>
+
+                    <div class="security-information">
+                        <strong>Protected Administrator Access</strong>
+                        <p>
+                            Your account uses secure authentication and encrypted
+                            password storage.
+                        </p>
+                    </div>
+
+                    <div class="security-information">
+                        <strong>Private Account</strong>
+                        <p>
+                            Administrator access is restricted to authorized users.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../../js/admin.js"></script>
+<script src="../../js/settings.js"></script>
+
+</body>
+</html>
